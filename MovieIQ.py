@@ -51,7 +51,7 @@ def load_data(path: Path) -> pd.DataFrame:
 
 
 if not DATA_PATH.exists():
-    st.error(f"Could not find {DATA_PATH}. Run Stage 1 first.")
+    st.error(f"Could not find {DATA_PATH}. Run the data pipeline first.")
     st.stop()
 
 df = load_data(DATA_PATH)
@@ -104,14 +104,14 @@ with col_b:
         )
 
 # --- Statistical Tests ---
-st.subheader("Statistical Testing Summary (Stage 3)")
+st.subheader("Statistical Testing Summary")
 s1, s2, s3 = st.columns(3)
 s1.metric("T-Test (Popularity)", "p = 0.0397", "Significant (α = 0.05)")
 s2.metric("T-Test (Vote Avg)", "p = 0.2938", "Not Significant")
 s3.metric("Chi-Square (Genre)", "p = 0.9881", "Not Significant")
 
 # --- Model Evaluation Artifacts ---
-st.subheader("Random Forest Model Evaluation (Stage 4)")
+st.subheader("Random Forest Model Evaluation")
 m_col1, m_col2 = st.columns(2)
 with m_col1:
     if (ASSETS_DIR / "stage4_confusion_matrix.png").exists():
@@ -123,7 +123,7 @@ with m_col2:
 # --- Live Prediction Form ---
 st.subheader("Predict Movie Success")
 if not ARTIFACT_PATH.exists():
-    st.warning("Run Stage 4 first to create model_artifacts.joblib.")
+    st.warning("Run the model training script first to create model_artifacts.joblib.")
 else:
     artifacts = joblib.load(ARTIFACT_PATH)
     model = artifacts["model"]
